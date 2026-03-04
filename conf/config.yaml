@@ -1,0 +1,41 @@
+model_name: "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0"
+dataset: "Salama1429/tarteel-ai-everyayah-Quran"
+reload_dataset: true # set to true if you want to reprocess the dataset and create new manifests
+data_dir: "./quran_data"
+manifest_dir: "./manifests"
+TRAIN_SAMPLES: 100 # Change this number or set to None for full dataset
+VAL_SAMPLES: 10 # 10 % of training samples, change this number or set to None for full dataset
+train_mamifest: "train_manifest.json"
+validation_manifest: "validation_manifest.json"
+
+# Training Configurations
+train_sample_rate: 16000
+train_batch_size: 2 # 8 if GPU ELSE set to 2 if no GPU
+train_num_workers: 0
+train_shuffle: true
+train_is_tarred: false
+train_tarred_audio_filepaths: null
+train_dir: null
+
+
+# Validation Configurations
+val_sample_rate: 16000
+val_batch_size: 2 # 8 if GPU ELSE set to 2 if no GPU
+val_num_workers: 0
+val_shuffle: false
+val_is_tarred: false
+val_tarred_audio_filepaths: null
+val_dir: null
+
+
+# Optimizer configuration
+optimizer_name: "adamw"
+lr: 0.001
+weight_decay: 0.0
+betas: [0.9, 0.999]
+weight_decay: 0.0001
+
+# Learning rate scheduler
+lr_policy: "CosineAnnealing"
+warmup_steps: 1000
+min_lr: 1e-6
